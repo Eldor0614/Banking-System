@@ -23,6 +23,8 @@ Fact Tables: Transactions, Loans, Account Balances
 Dimension Tables: Customers, Branches, Accounts, Loan Types, etc.
 Relationships: Primary and foreign keys are defined to link dimensions with fact tables, supporting efficient joins for KPI calculations.
 
+![Banking System Diagram](images_schema/Banking_system_diagram.jpg)
+
 KPIs Computed
 
 1# Top 3 Customers with the Highest Total Balance Across All Accounts
