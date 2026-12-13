@@ -1,5 +1,5 @@
 
---1 TOP 3 Customers with the highest total Sales Balance Accross all Accounts
+--1 TOP 3 Customers with the highest total Sales Balance Across all Accounts
 
 ;with CTE AS (SELECT 
 	CustomerID,
@@ -18,7 +18,6 @@ WHERE RankingTotalBalance <= 3
 ORDER BY RankingTotalBalance;
 
 
-
 --2 CUSTOMERS WHO HAVE MORE THAN ONE ACTIVE LOAN
 
 ;WITH CTE AS (SELECT 
@@ -35,9 +34,6 @@ ON l.CustomerID = C.CustomerID
 WHERE TotalActiveLoans > 1
 
 --3 Transactions that were flagged as Fraudulent
-select * from AMLCases
-SELECT * FROM FraudDetection
-select * from Customers
 
 
 ;WITH CTE AS (
@@ -56,9 +52,6 @@ WHERE C.RiskLevel = 'Critical' OR C.RiskLevel = 'High';
 
 
 --4. Total Loan Amount Issued Per Branch 
-SELECT * FROM Customers
-SELECT * FROM Accounts
-SELECT * FROM Branches
 
 ;WITH CTE AS 
 	(SELECT 
@@ -86,9 +79,6 @@ ORDER BY BranchID;
 --5 Customers who made multiple large transactions (above $10 000)
 --within a short time frame(less than 1 hour apart)
 
-SELECT * FROM Customers
-select * from Accounts
-SELECT * FROM Transactions
 
 ;WITH CTE AS (SELECT 
 	C.FullName, 
@@ -112,7 +102,6 @@ AND DATEDIff(Minute, PrevActivityTime, Date) < 60;
 --6. Customers who have made transactions from different countries within 
 ---10 minutes, a common red flag for fraud
 
-select * from Customers
 
 ;WITH CTE AS (SELECT 
 	C.CustomerID, 

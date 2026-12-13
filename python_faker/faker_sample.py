@@ -1,3 +1,5 @@
+import os
+
 from faker import Faker
 import pyodbc
 from datetime import datetime
@@ -6,11 +8,11 @@ import random
 # -------------------------------
 # CONFIG
 # -------------------------------
-SERVER = r"DESKTOP-4F7T429"
-DATABASE = "BankingSystemPRJ"
+SERVER = os.environ.get("SQL_SERVER", "localhost")
+DATABASE = os.environ.get("SQL_DATABASE", "BankingSystemPRJ")
 
 CUSTOMER_COUNT = 3000
-CUSTOMERS_WITH_CARDS = 2000   # faqat shu customerlarda credit card bo'ladi
+CUSTOMERS_WITH_CARDS = 2000   # only these customers get credit cards
 CARD_MIN = 0
 CARD_MAX = 3
 MIN_TRANS = 5
